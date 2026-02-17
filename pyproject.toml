@@ -9,22 +9,25 @@ description = "A production-ready Python project blueprint"
 requires-python = ">=3.10"
 dependencies = [
     "httpx>=0.28.1",
-    "fastapi>=0.128.0",
-    "uvicorn[standard]>=0.40.0"
+    "fastapi>=0.129.0",
+    "uvicorn[standard]>=0.41.0"
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pip-tools>=7.5.2",
+    "pip-tools>=7.5.3",
     "build>=1.4.0",
     "twine>=6.2.0",
     "pytest>=9.0.2",
     "pytest-cov>=7.0.0",
     "pytest-mock>=3.15.1",
-    "ruff>=0.14.11",
+    "ruff>=0.15.1",
     "cyclonedx-bom>=7.2.1",
     "pip-audit>=2.10.0",
     "pdoc>=16.0.0",
+    "bandit>=1.9.3",
+    "pre-commit>=4.5.1",
+    "pip-check-updates>=0.28.0",
 ]
 
 # --- Tool Configurations ---
@@ -51,3 +54,10 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]  # E=Error, F=Pyflakes, I=Isort (Import sorting)
+
+[tool.bandit]
+exclude_dirs = ["test", ".venv"]
+targets = ["src"]
+
+[tool.bandit.assert_used]
+skips = ["*_test.py", "test_*.py"]

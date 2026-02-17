@@ -7,9 +7,14 @@ PIP_COMPILE := $(VENV_PATH)/pip-compile
 RUFF := $(VENV_PATH)/ruff
 PYTEST := $(VENV_PATH)/pytest
 TWINE := $(VENV_PATH)/twine
+BANDIT := $(VENV_PATH)/bandit
+PRECOMMIT := $(VENV_PATH)/pre-commit
+PCU := $(VENV_PATH)/pcu
+DOCKER := docker
+VERSION := $(strip $(shell cat VERSION))
 
 APP_NAME := my-app
-DOCKER_TAG := latest
+DOCKER_TAG := $(VERSION)
 AWS_REGION := us-east-1
 AWS_ACCOUNT_ID := 123456789012
 ECR_REPO := $(AWS_ACCOUNT_ID).dkr.ecr.$(AWS_REGION).amazonaws.com/$(APP_NAME)
@@ -49,6 +54,27 @@ install:
 	$(PIP) install -e ".[dev]"
 	@echo "✅ Environment synced."
 
+# Setup: Installs dependencies and sets up git hooks
+.PHONY: setup
+setup: install
+	@echo "🪝 Installing Git hooks..."
+	$(PRECOMMIT) install
+	@echo "✅ Setup complete."
+
+# Outdated: Checks for newer versions of dependencies
+.PHONY: outdated
+outdated:
+	@echo "🔍 Checking for newer versions of dependencies..."
+	$(PCU) pyproject.toml -t latest --extra dev --fail_on_update
+	@echo "✅ Dependency outdated check passed."
+
+# PIP Upgrade: upgrade PIP to its latest version
+.PHONY: pip-upgrade
+pip-upgrade:
+	@echo "⬆️ Upgrading pip..."
+	$(PIP) install --upgrade pip
+	@echo "✅ pip upgraded."
+
 # --- Quality Assurance (Linting & Testing) ---
 
 # Lint: Checks code style without modifying files
@@ -67,9 +93,17 @@ format:
 	$(RUFF) format .
 	@echo "✅ Code formatted."
 
+# Security: Runs bandit to check for vulnerabilities
+.PHONY: security
+security:
+	@echo "🛡️ Running security scan..."
+	# -c: configuration file, -r: recursive
+	$(BANDIT) -c pyproject.toml -r .
+	@echo "✅ Security scan passed."
+
 # Test: Runs the unit/integration tests
 .PHONY: test
-test:
+test: security
 	@echo "🧪 Running tests..."
 	$(PYTEST)
 

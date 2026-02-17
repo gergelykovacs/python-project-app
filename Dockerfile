@@ -15,6 +15,10 @@ RUN groupadd -r nonroot_usr && useradd -r -g nonroot_usr nonroot_usr
 
 COPY pyproject.toml .
 COPY requirements.txt .
+
+#RUN pip config set global.index-url https://nexus.mycompany.com/repository/pypi-packages/simple
+#RUN pip config set global.trusted-host nexus.mycompany.com
+
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY src/ ./src/
