@@ -1,3 +1,5 @@
+import json
+
 from fastapi.testclient import TestClient
 
 from my_app.main import app  # Import your FastAPI instance
@@ -35,6 +37,39 @@ class TestApiIntegration:
         # Verify the error detail message
         json_data = response.json()
         assert json_data["detail"] == "Cannot divide by zero"
+
+    def test_echo(self):
+        response = client.post(
+            "/echo/1234",
+            data=json.dumps(
+                {"title": "some title", "timestamp": "2026-02-19T00:04:58.974Z", "description": "some details"}
+            ),
+            headers={"h1": "h1_value", "content-type": "application/json"},
+        )
+        assert response.status_code == 200
+        assert response.json() == {
+            "data": {"description": "some details", "timestamp": "2026-02-19T00:04:58.974000Z", "title": "some title"},
+            "id": 1234,
+            "name": "Simple Calculator",
+            "request": {
+                "body": '{"title": "some title", "timestamp": "2026-02-19T00:04:58.974Z", '
+                '"description": "some details"}',
+                "headers": {
+                    "accept": "*/*",
+                    "accept-encoding": "gzip, deflate",
+                    "connection": "keep-alive",
+                    "content-length": "95",
+                    "content-type": "application/json",
+                    "h1": "h1_value",
+                    "host": "testserver",
+                    "user-agent": "testclient",
+                },
+                "method": "POST",
+                "path_params": {"id": "1234"},
+                "query_params": {},
+                "url": "http://testserver/echo/1234",
+            },
+        }
 
     def test_health_check(self):
         response = client.get("/health")

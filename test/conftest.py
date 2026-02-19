@@ -1,6 +1,6 @@
 import pytest
 
-from my_app.calculator import Calculator
+from my_app.service import Calculator
 
 
 @pytest.fixture

@@ -5,10 +5,10 @@ services:
       dockerfile: Dockerfile
     container_name: my-app
     ports:
-      - "8000:8000"  # Map host port 8000 to container port 8000
+      - "8000:8000" # Map host port 8000 to container port 8000
     volumes:
-      # "Hot Reload": Map your local src folder to the container.
-      # Changes you save in PyCharm/VSCode will restart the server inside Docker instantly.
+      # "Hot Reload": Maps local src folder to the container.
+      # When changes saved it will restart the server inside Docker instantly.
       - ./src:/app/src
     command: uvicorn my_app.main:app --host 0.0.0.0 --port 8000 --reload
     environment:

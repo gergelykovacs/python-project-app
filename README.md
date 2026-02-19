@@ -65,7 +65,7 @@ Under `src/my_app/` use
 
 ```shell
 adapter/    # to access data, IO, remote services, etc.
-config/     # to load application configurations e.g., resources
+config/     # to load and deal with application configurations e.g., resources
 exception/  # for collection of internal exceptions
 model/      # for domain models
 resources/  # for static data and configuration
