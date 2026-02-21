@@ -71,7 +71,12 @@ class TestApiIntegration:
             },
         }
 
-    def test_health_check(self):
-        response = client.get("/health")
+    def test_health_ready_check(self):
+        response = client.get("/health/ready")
         assert response.status_code == 200
-        assert response.json() == {"status": "ok"}
+        assert response.json() == {"status": "ready"}
+
+    def test_health_live_check(self):
+        response = client.get("/health/live")
+        assert response.status_code == 200
+        assert response.json() == {"status": "alive"}

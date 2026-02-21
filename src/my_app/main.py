@@ -12,7 +12,7 @@ def get_calculator():
     return Calculator()
 
 
-def get_projet_properties():
+def get_project_properties():
     return ProjectProperties()
 
 
@@ -31,7 +31,7 @@ def divide_numbers(a: int, b: int, calc: Calculator = Depends(get_calculator)):
 
 
 @app.post("/echo/{id}")
-async def echo(id: int, data: Data, request: Request, properties: ProjectProperties = Depends(get_projet_properties)):
+async def echo(id: int, data: Data, request: Request, properties: ProjectProperties = Depends(get_project_properties)):
     return {
         "request": {
             "method": request.method,
@@ -47,7 +47,15 @@ async def echo(id: int, data: Data, request: Request, properties: ProjectPropert
     }
 
 
-# Health check (standard for container orchestrators)
-@app.get("/health")
-def health_check():
-    return {"status": "ok"}
+@app.get("/health/live")
+def health_live():
+    """Liveness probe: Is the application running?"""
+    return {"status": "alive"}
+
+
+@app.get("/health/ready")
+def health_ready():
+    """Readiness probe: Is the application ready to accept traffic?"""
+    # TODO: Add checks for database, cache, or external service connectivity here.
+    # If not ready, raise HTTPException(status_code=503, detail="Service Unavailable")
+    return {"status": "ready"}
