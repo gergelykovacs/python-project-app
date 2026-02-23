@@ -59,6 +59,13 @@ then open `http://localhost:8000/docs` in the browser to see the API schema and 
 
 ## Notes
 
+### Deployments
+
+The containerised application can be deployed example to AWS or to Kubernetes.
+
+- Place infrastructure IaC in the [infrastructure](./infrastructure) directory to build and maintain infrastructure as code.
+- Place Helm Chart in the [charts](./charts) directory for Kubernetes deployment.
+
 ### Suggested App Structure
 
 Under `src/my_app/` use
