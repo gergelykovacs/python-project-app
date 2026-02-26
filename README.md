@@ -84,7 +84,7 @@ main.py     # the application controller and routing
 
 Install git pre-commit hook by running `make setup`.
 
-To test it, add the following `bad.py` to [src/my_lib](./src/my_lib).
+To test it, add the following `bad.py` to [src/my_app](./src/my_app).
 
 ```python
 
