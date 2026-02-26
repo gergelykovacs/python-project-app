@@ -13,13 +13,13 @@ anyio==4.12.1
     #   httpx
     #   starlette
     #   watchfiles
-certifi==2026.1.4
+certifi==2026.2.25
     # via
     #   httpcore
     #   httpx
 click==8.3.1
     # via uvicorn
-fastapi==0.129.0
+fastapi==0.133.1
     # via my-app (pyproject.toml)
 h11==0.16.0
     # via
